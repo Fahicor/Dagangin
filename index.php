@@ -1,0 +1,6 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/includes/functions.php';
+
+redirect(is_logged_in() ? 'dashboard.php' : 'login.php');

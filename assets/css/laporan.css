@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Dagangin — Halaman Laporan Jualan
+   Gaya khusus kartu jenis laporan, filter, ringkasan hasil, dan daftar unduhan.
+   ========================================================================== */
+
+.laporan-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+    background: var(--d-green-soft);
+    border: 1px solid var(--d-line);
+    border-radius: 16px;
+}
+
+.laporan-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 14px 16px;
+    text-align: center;
+    background: var(--d-surface);
+    border: 1px solid var(--d-line);
+    border-radius: var(--d-radius);
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.laporan-card:hover {
+    border-color: #9bb8a4;
+}
+
+.laporan-card.is-active {
+    border-color: var(--d-green);
+    box-shadow: 0 0 0 3px rgba(20, 119, 13, .12);
+}
+
+.laporan-card__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--d-ink);
+}
+
+.laporan-card__btn {
+    min-width: 132px;
+    border-radius: 999px;
+}
+
+.laporan-card.is-active .laporan-card__btn {
+    background: var(--d-blue);
+}
+
+/* ==========================================================================
+   Pemberitahuan unduhan & panel filter
+   ========================================================================== */
+
+.laporan-auto {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--d-blue-dark);
+    background: var(--d-blue-soft);
+    border: 1px solid #bdd4f4;
+    border-radius: var(--d-radius-sm);
+}
+
+.laporan-auto a {
+    font-weight: 700;
+    color: var(--d-blue);
+}
+
+.laporan-filter,
+.laporan-hasil {
+    scroll-margin-top: 80px;
+}
+
+.laporan-form {
+    padding: 16px 18px 18px;
+}
+
+.laporan-form__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 14px;
+}
+
+.laporan-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.laporan-field > span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--d-muted);
+}
+
+.laporan-field .filter-control {
+    width: 100%;
+    height: 38px;
+}
+
+.laporan-field--wide {
+    grid-column: span 2;
+}
+
+.laporan-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--d-line-soft);
+}
+
+.laporan-form__actions button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Hasil pencarian & daftar file unduhan
+   ========================================================================== */
+
+.laporan-hasil__ket { margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: var(--d-ink); }
+.laporan-ringkasan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.laporan-ringkasan__item { padding: 10px 12px; background: var(--d-green-soft); border: 1px solid #cfe3cd; border-radius: var(--d-radius-sm);}
+.laporan-ringkasan dt { font-size: 11px; font-weight: 600; color: var(--d-muted); }
+.laporan-ringkasan dd { margin: 3px 0 0; font-size: 13px; font-weight: 700; color: var(--d-ink); }
+.laporan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.laporan-chips li { padding: 4px 10px; font-size: 11.5px; color: var(--d-muted); background: #f6f9f7; border: 1px solid var(--d-line); border-radius: 999px; }
+.laporan-kosong { margin: 12px 0 0; font-size: 13px; color: var(--d-muted); }
+.laporan-kosong--pad { margin: 0; padding: 22px 18px; }
+.laporan-nama { max-width: 260px; font-weight: 600; color: var(--d-ink); overflow-wrap: anywhere; }
+.laporan-sub { display: block; margin-top: 2px; font-size: 11.5px; color: var(--d-muted); }
+.laporan-badge { display: inline-block; padding: 2px 9px; font-size: 11px; font-weight: 700; white-space: nowrap; border-radius: 5px; }
+.laporan-aksi { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.laporan-aksi .row-btn img { display: block; width: 16px; height: 16px; object-fit: contain; }
+
+/* ==========================================================================
+   Responsif
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .laporan-ringkasan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+    .laporan-cards { grid-template-columns: 1fr; padding: 12px; }
+    .laporan-card { flex-direction: row; justify-content: space-between; text-align: left; }
+    .laporan-card__title br { display: none; }
+    .laporan-form__grid { grid-template-columns: 1fr 1fr; }
+    .laporan-field--wide { grid-column: span 2; }
+}
+
+@media (max-width: 480px) {
+    .laporan-form__grid,
+    .laporan-ringkasan { grid-template-columns: 1fr; }
+    .laporan-field--wide { grid-column: auto; }
+    .laporan-form__actions .btn-app-ghost,
+    .laporan-form__actions .btn-app-primary { flex: 1 1 120px; }
+}

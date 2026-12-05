@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Dagangin — Halaman Bahan & Perlengkapan
+   Gaya khusus daftar pembelian, modal catat pembelian, dan kelola produk.
+   ========================================================================== */
+
+.bahan-list-panel {
+    min-width: 0;
+}
+
+.bahan-list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bahan-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-catat-pembelian {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--d-green);
+    border: 1px solid var(--d-green);
+    border-radius: var(--d-radius-sm);
+    text-transform: capitalize;
+    cursor: pointer;
+}
+
+.btn-catat-pembelian:hover {
+    background: var(--d-green-dark);
+    border-color: var(--d-green-dark);
+}
+
+.btn-catat-pembelian img,
+.row-btn img {
+    display: block;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.btn-kelola-produk {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--d-blue-dark);
+    background: #fff;
+    border: 1px solid var(--d-blue);
+    border-radius: var(--d-radius-sm);
+    cursor: pointer;
+}
+
+.btn-kelola-produk:hover {
+    background: var(--d-blue-soft);
+}
+
+/* Tab filter aktif */
+.jenis-tab--semua.is-active {
+    color: #fff;
+    background: var(--d-blue);
+    border-color: var(--d-blue);
+}
+
+.jenis-tab--semua.is-active .jenis-tab__count {
+    color: var(--d-blue-dark);
+    background: #fff;
+}
+
+.jenis-tab--bahan.is-active,
+.jenis-tab--perlengkapan.is-active {
+    color: #fff;
+    background: var(--d-green);
+    border-color: var(--d-green);
+}
+
+.jenis-tab--bahan.is-active .jenis-tab__count,
+.jenis-tab--perlengkapan.is-active .jenis-tab__count {
+    color: var(--d-green-dark);
+    background: #fff;
+}
+
+.filter-control--plain::-webkit-search-cancel-button,
+.filter-control--plain::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.filter-control--date {
+    min-width: 165px;
+}
+
+/* ==========================================================================
+   Tabel riwayat pembelian
+   ========================================================================== */
+
+.bahan-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bahan-table {
+    min-width: 680px;
+}
+
+.bahan-item__name {
+    display: block;
+    font-weight: 600;
+    color: var(--d-ink);
+}
+
+.bahan-item__product {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--d-muted);
+}
+
+.bahan-qty {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.bahan-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 32px 18px;
+    text-align: center;
+    color: var(--d-muted);
+}
+
+.bahan-empty strong {
+    font-size: 14px;
+    color: var(--d-ink);
+}
+
+.bahan-empty span {
+    max-width: 40ch;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Modal & form pembelian
+   ========================================================================== */
+
+.bahan-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.bahan-modal.is-open { display: flex; }
+.bahan-modal__backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); }
+
+.bahan-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 580px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    padding: 18px 22px;
+    background: var(--d-surface, #fff);
+    border: 1px solid var(--d-line, #e2e8f0);
+    border-top: 3px solid var(--d-blue);
+    border-radius: var(--d-radius, 12px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, .14);
+}
+
+.bahan-modal__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--d-line-soft, #e5e7eb);
+}
+
+.bahan-modal__sub { margin: 4px 0 0; font-size: 12.5px; color: var(--d-muted); }
+
+.bahan-modal__close {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--d-ink);
+    background: #fff;
+    border: 1px solid var(--d-line, #d1d5db);
+    border-radius: var(--d-radius-sm, 8px);
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.bahan-modal__close:hover { background: var(--d-blue-soft); border-color: var(--d-blue); }
+
+.bahan-form { display: flex; flex-direction: column; gap: 12px; }
+.bahan-form .form-group { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+.bahan-form .form-label { font-size: 12px; font-weight: 600; color: #334155; }
+.bahan-form .form-control { width: 100%; height: 38px; padding: 0 12px; font-size: 13.5px; box-sizing: border-box; border: 1px solid var(--d-line, #cbd5e1); border-radius: var(--d-radius-sm, 8px); background: #fff; transition: border-color .15s ease; }
+.bahan-form .form-control:focus { outline: none; border-color: var(--d-blue); }
+.bahan-form select.form-control { padding-right: 30px; cursor: pointer; }
+.bahan-form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 140px); gap: 10px; }
+.bahan-form-row--produk-tgl { grid-template-columns: minmax(0, 1fr) minmax(165px, 190px); }
+.bahan-form-row--barang-jenis { grid-template-columns: minmax(0, 1fr) minmax(210px, 230px); }
+.bahan-form-row--equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.jenis-outlined { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.jenis-btn { position: relative; display: block; margin: 0; cursor: pointer; }
+.jenis-btn input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.jenis-btn span { display: flex; align-items: center; justify-content: center; height: 38px; padding: 0 10px; border: 1px solid var(--d-line, #cbd5e1); border-radius: var(--d-radius-sm, 8px); background: #fff; color: var(--d-muted); font-size: 13px; font-weight: 600; transition: border-color .15s ease, color .15s ease; }
+.jenis-btn:hover span { border-color: var(--d-green); color: var(--d-ink); }
+.jenis-btn input[type="radio"]:checked + span { border: 2px solid var(--d-green); color: var(--d-green-dark); background: #fff; }
+
+.total-preview { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--d-blue-soft); border: 1px solid #c5daf7; border-radius: var(--d-radius-sm); }
+.total-preview span { font-size: 12px; font-weight: 600; color: var(--d-blue-dark); }
+.total-preview strong { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--d-ink); }
+.bahan-form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+/* Kelola produk */
+.bahan-produk-form { margin-bottom: 14px; }
+.bahan-produk-input-row { display: flex; gap: 8px; align-items: center; }
+.bahan-produk-input-row .form-control { flex: 1 1 auto; }
+.bahan-produk-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; padding-top: 8px; border-top: 1px solid #e5e7eb; }
+.bahan-produk-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb; }
+.bahan-produk-item__info strong { display: block; font-size: 13px; color: var(--d-ink); }
+.bahan-produk-item__info span { font-size: 11.5px; color: var(--d-muted); }
+.bahan-produk-empty { margin: 8px 0 0; text-align: center; font-size: 13px; color: var(--d-muted); }
+
+/* ==========================================================================
+   Responsif
+   ========================================================================== */
+
+@media (max-width: 720px) {
+    .col-price { display: none; }
+    .bahan-table { min-width: 560px; }
+    .filter-field--grow { flex-basis: 100%; }
+    .filter-control { flex: 1 1 calc(50% - 4px); }
+}
+
+@media (max-width: 640px) {
+    .jenis-tabs { padding: 10px 12px; gap: 6px; }
+    .jenis-tab { flex: 1 1 auto; justify-content: center; min-height: 38px; padding: 0 10px; }
+    .filter-bar { padding: 12px; }
+    .filter-btn { flex: 1 1 auto; }
+    .bahan-form-row,
+    .bahan-form-row--produk-tgl,
+    .bahan-form-row--barang-jenis,
+    .bahan-form-row--equal { grid-template-columns: minmax(0, 1fr); }
+    .bahan-produk-input-row { flex-wrap: wrap; }
+    .pager { justify-content: center; }
+    .pager__info { width: 100%; text-align: center; }
+    .row-btn { width: 32px; height: 32px; }
+}
