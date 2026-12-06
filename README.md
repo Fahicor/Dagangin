@@ -132,7 +132,7 @@ Seluruh *foreign key* menggunakan aturan `ON DELETE CASCADE ON UPDATE CASCADE` u
 Untuk memudahkan pengujian alur aplikasi maupun pemeriksaan tugas tanpa perlu membuat akun baru terlebih dahulu, gunakan akun contoh yang tersedia pada `database/db_dagangin.sql` (sesuaikan kredensial di bawah ini dengan data aktual di berkas SQL Anda):
 
 | Komponen | Nilai / Keterangan | Catatan |
-| :--- | :--- | :--- |
+| :---- | :--- | :--- |
 | **Identitas Login <br> (Nama / Email / No. HP)** | `Yanti Putri / yanti@gmail.com / 08123459876` | Samakan dengan data *dummy* di tabel `user` pada `database/db_dagangin.sql` |
 | **Password** | `pass123` | Samakan dengan kata sandi akun *dummy* yang diuji |
 | **Tujuan Penggunaan** | Uji coba fitur & pemeriksaan tugas proyek akhir | Memudahkan pengujian tanpa mendaftar akun baru |
