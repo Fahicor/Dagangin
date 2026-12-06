@@ -59,44 +59,13 @@ dagangin/
 ├── database/
 │   └── db_dagangin.sql                # Skema 5 tabel InnoDB + data awal user
 ├── includes/
-│   ├── partials/
-│   │   ├── keuangan_form.php          # Modal form tambah/edit transaksi manual
-│   │   └── titip_form.php             # Modal form tambah/edit titip jualan
-│   ├── foot.php                       # Penutup HTML
-│   ├── functions.php                  # Helper global (CSRF, flash, auth, rupiah, parse_harga_input)
-│   ├── head.php                       # Elemen <head> & pemuatan CSS dinamis
-│   ├── sidebar.php                    # Navigasi sidebar aplikasi
-│   └── topbar.php                     # Bilah atas (judul halaman & identitas toko)
 ├── modules/
-│   ├── bahan_handler.php              # Handler POST CRUD pembelian & produk
-│   ├── bahan_query.php                # Query daftar produk, statistik, edit, dan pagination bahan
-│   ├── keuangan_handler.php           # Handler POST CRUD transaksi manual & edit loader
-│   ├── keuangan_query.php             # Query ringkasan kas & daftar transaksi terpaginasi
-│   ├── laporan_dokumen.php            # Penyusun tata letak tabel & header dokumen PDF
-│   ├── laporan_handler.php            # Handler filter, unduhan PDF, dan riwayat JSON
-│   ├── laporan_pdf.php                # Kelas LaporanPdf (generator PDF A4 bawaan)
-│   ├── laporan_query.php              # Query filter & agregasi data laporan
-│   ├── profile_handler.php            # Handler pembaruan profil, password, & logo toko
-│   ├── reset_password_handler.php     # Handler validasi & pembaruan kata sandi akun
-│   ├── titip_handler.php              # Handler POST simpan/ubah titip jualan
-│   ├── titip_query.php                # Query statistik & daftar penitipan
-│   └── titip_service.php              # Helper titip jualan, hapus/tandai diambil, & sinkronisasi kas
 ├── assets/
 │   ├── css/                           # 7 berkas CSS modular (<= 400 baris per berkas)
-│   │   ├── style.css                  # Gaya halaman autentikasi (login, register, reset password)
-│   │   ├── app-core.css               # Kerangka aplikasi, sidebar, topbar, tabel, & pop-up konfirmasi
-│   │   ├── dashboard-profile.css      # Gaya halaman dashboard & profile
-│   │   ├── bahan.css                  # Gaya halaman bahan & perlengkapan
-│   │   ├── titip.css                  # Gaya halaman titip jualan
-│   │   ├── keuangan.css               # Gaya halaman keuangan
-│   │   └── laporan.css                # Gaya halaman laporan jualan
 │   ├── img/icons/                     # 14 ikon PNG antarmuka
 │   └── js/app.js                      # Interaksi UI (toggle password, modal, kalkulasi, pop-up Iya/Tidak)
 ├── img/
-│   └── logo-dagangin.png              # Logo aplikasi Dagangin
 ├── uploads/
-│   ├── laporan/.htaccess              # Proteksi direktori (`Require all denied`)
-│   └── logos/                         # Penyimpanan logo brand hasil unggahan pengguna
 ├── index.php                          # Redirect awal (dashboard / login)
 ├── login.php                          # Halaman masuk
 ├── register.php                       # Halaman pendaftaran akun
