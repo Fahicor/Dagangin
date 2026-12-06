@@ -127,7 +127,17 @@ Skema basis data pada `database/db_dagangin.sql` terdiri dari 5 tabel utama (`In
 Seluruh *foreign key* menggunakan aturan `ON DELETE CASCADE ON UPDATE CASCADE` untuk menjaga integritas referensial saat data induk diubah atau dihapus.
 
 ---
+## Akun Demo / Pengujian
 
+Untuk memudahkan pengujian alur aplikasi maupun pemeriksaan tugas tanpa perlu membuat akun baru terlebih dahulu, gunakan akun contoh yang tersedia pada `database/db_dagangin.sql` (sesuaikan kredensial di bawah ini dengan data aktual di berkas SQL Anda):
+
+| Komponen | Nilai / Keterangan | Catatan |
+| :--- | :--- | :--- |
+| **Identitas Login (Nama / Email / No. HP)** | `<isi_nama_atau_email_atau_no_hp_akun_demo>` | Samakan dengan data *dummy* di tabel `user` pada `database/db_dagangin.sql` |
+| **Password** | `<isi_password_akun_demo>` | Samakan dengan kata sandi akun *dummy* yang diuji |
+| **Tujuan Penggunaan** | Uji coba fitur & pemeriksaan tugas proyek akhir | Memudahkan pengujian tanpa mendaftar akun baru |
+| **Catatan Keamanan** | Khusus lingkungan lokal / akademik | Ganti atau hapus akun contoh sebelum digunakan di produksi |
+---
 ## Panduan Instalasi & Menjalankan di Localhost
 
 1. **Prasyarat Lingkungan:**
