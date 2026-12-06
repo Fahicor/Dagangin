@@ -80,22 +80,6 @@ dagangin/
 ```
 
 ---
-
-## Struktur Tabel & Relasi Database (`db_dagangin`)
-
-Skema basis data pada `database/db_dagangin.sql` terdiri dari 5 tabel utama (`InnoDB`, `utf8mb4_unicode_ci`) tanpa metadata `COMMENT` pada tabel maupun kolom:
-
-| Tabel | Fungsi Utama | Kunci (`PK` / `UNIQUE`) | Relasi (`FOREIGN KEY`) |
-| :--- | :--- | :--- | :--- |
-| **`user`** | Menyimpan data akun pengguna & profil brand (`id_user`, `nama`, `nama_toko`, `logo_toko`, `lokasi_toko`, `email`, `no_hp`, `kata_sandi`) | **PK:** `id_user`<br>**UNIQUE:** `nama`, `email`, `no_hp` | — |
-| **`produk`** | Menyimpan daftar produk jualan milik tiap pengguna (`id_produk`, `id_user`, `nama_produk`) | **PK:** `id_produk`<br>**UNIQUE:** `(id_user, nama_produk)` | `id_user` → `user(id_user)` |
-| **`pembelian`** | Mencatat pembelian bahan/perlengkapan (`id_pembelian`, `id_user`, `id_produk`, `tanggal`, `nama_barang`, `jenis`, `jumlah`, `satuan`, `harga_satuan`, `harga_total`) | **PK:** `id_pembelian` | `id_user` → `user(id_user)`<br>`id_produk` → `produk(id_produk)` |
-| **`penitipan`** | Mencatat barang titipan/konsinyasi (`id_penitipan`, `id_user`, `id_produk`, `nama_produk`, `nama_lokasi`, `tautan_maps`, `tanggal`, `jumlah`, `satuan`, `status`, `harga_satuan`, `harga_total`, `tanggal_diambil`) | **PK:** `id_penitipan` | `id_user` → `user(id_user)`<br>`id_produk` → `produk(id_produk)` |
-| **`transaksi`** | Mencatat arus kas `masuk`/`keluar` (`id_transaksi`, `id_user`, `tanggal`, `jenis`, `kategori`, `keterangan`, `nominal`, `sumber`, `id_pembelian`, `id_penitipan`) | **PK:** `id_transaksi`<br>**UNIQUE:** `id_pembelian`, `id_penitipan` | `id_user` → `user(id_user)`<br>`id_pembelian` → `pembelian(id_pembelian)`<br>`id_penitipan` → `penitipan(id_penitipan)` |
-
-Seluruh *foreign key* menggunakan aturan `ON DELETE CASCADE ON UPDATE CASCADE` untuk menjaga integritas referensial saat data induk diubah atau dihapus.
-
----
 ## Akun Demo / Pengujian
 
 Untuk memudahkan pengujian alur aplikasi maupun pemeriksaan tugas tanpa perlu membuat akun baru terlebih dahulu, gunakan akun contoh yang tersedia pada `database/db_dagangin.sql` (sesuaikan kredensial di bawah ini dengan data aktual di berkas SQL Anda):
