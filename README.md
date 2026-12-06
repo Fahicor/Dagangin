@@ -133,8 +133,8 @@ Untuk memudahkan pengujian alur aplikasi maupun pemeriksaan tugas tanpa perlu me
 
 | Komponen | Nilai / Keterangan | Catatan |
 | :--- | :--- | :--- |
-| **Identitas Login (Nama / Email / No. HP)** | `<isi_nama_atau_email_atau_no_hp_akun_demo>` | Samakan dengan data *dummy* di tabel `user` pada `database/db_dagangin.sql` |
-| **Password** | `<isi_password_akun_demo>` | Samakan dengan kata sandi akun *dummy* yang diuji |
+| **Identitas Login (Nama / Email / No. HP)** | `Yanti Putri / yanti@gmail.com / 08123459876` | Samakan dengan data *dummy* di tabel `user` pada `database/db_dagangin.sql` |
+| **Password** | `<pass123>` | Samakan dengan kata sandi akun *dummy* yang diuji |
 | **Tujuan Penggunaan** | Uji coba fitur & pemeriksaan tugas proyek akhir | Memudahkan pengujian tanpa mendaftar akun baru |
 | **Catatan Keamanan** | Khusus lingkungan lokal / akademik | Ganti atau hapus akun contoh sebelum digunakan di produksi |
 ---
