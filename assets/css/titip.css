@@ -214,7 +214,17 @@
 .titip-form { display: flex; flex-direction: column; gap: 12px; }
 .titip-form .form-group { display: flex; flex-direction: column; gap: 5px; margin: 0; }
 .titip-form .form-label { font-size: 12px; font-weight: 600; color: #334155; }
-.titip-form .form-control { width: 100%; height: 38px; padding: 0 12px; font-size: 13.5px; box-sizing: border-box; border: 1px solid var(--d-line, #cbd5e1); border-radius: var(--d-radius-sm, 8px); background: #fff; transition: border-color .15s ease; }
+.titip-form .form-control {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    box-sizing: border-box;
+    border: 1px solid var(--d-line, #cbd5e1);
+    border-radius: var(--d-radius-sm, 8px);
+    background: #fff;
+    transition: border-color .15s ease;
+}
 .titip-form .form-control:focus { outline: none; border-color: var(--d-blue); }
 .titip-form select.form-control { padding-right: 30px; cursor: pointer; }
 .titip-form .form-control.is-invalid { border-color: var(--danger); background: #fffafa; }
@@ -226,11 +236,33 @@
 .status-outlined { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .status-btn { position: relative; display: block; margin: 0; cursor: pointer; }
 .status-btn input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.status-btn span { display: flex; align-items: center; justify-content: center; height: 38px; padding: 0 10px; border: 1px solid var(--d-line, #cbd5e1); border-radius: var(--d-radius-sm, 8px); background: #fff; color: var(--d-muted); font-size: 13px; font-weight: 600; transition: border-color .15s ease, color .15s ease; }
+.status-btn span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--d-line, #cbd5e1);
+    border-radius: var(--d-radius-sm, 8px);
+    background: #fff;
+    color: var(--d-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color .15s ease, color .15s ease;
+}
 .status-btn--green input[type="radio"]:checked + span { border: 2px solid var(--d-green); color: var(--d-green-dark); }
 .status-btn--blue input[type="radio"]:checked + span { border: 2px solid var(--d-blue); color: var(--d-blue-dark); }
 
-.total-preview { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--d-blue-soft); border: 1px solid #c5daf7; border-radius: var(--d-radius-sm); }
+.total-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--d-blue-soft);
+    border: 1px solid #c5daf7;
+    border-radius: var(--d-radius-sm);
+}
 .total-preview span { font-size: 12px; font-weight: 600; color: var(--d-blue-dark); }
 .total-preview strong { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--d-ink); }
 .titip-form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }

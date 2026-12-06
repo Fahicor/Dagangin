@@ -51,7 +51,7 @@ require __DIR__ . '/includes/head.php';
                     <div class="section__head">
                         <div>
                             <h2 class="section__title" id="brand-section-title">Identitas Brand / Toko</h2>
-                            <span class="section__hint">Nama dan logo brand otomatis tampil di header kanan atas.</span>
+                            <span class="section__hint">Nama dan logo brand untuk usaha Anda</span>
                         </div>
                     </div>
 

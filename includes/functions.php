@@ -251,6 +251,41 @@ function rupiah(float|int|string $nominal): string
     return 'Rp ' . number_format((float) $nominal, 0, ',', '.');
 }
 
+/**
+ * Mengurai input harga/nominal dari user (mendukung format 15000, 15.000, maupun 15.000,50).
+ * Mengembalikan null bila format tidak valid.
+ */
+function parse_harga_input(string $raw): ?float
+{
+    $cleaned = preg_replace('/^rp\s*/i', '', trim($raw)) ?? '';
+    $cleaned = str_replace(' ', '', $cleaned);
+    if ($cleaned === '') {
+        return null;
+    }
+
+    if (str_contains($cleaned, ',')) {
+        if (
+            !preg_match('/^\d+(?:,\d{1,2})?$/', $cleaned)
+            && !preg_match('/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/', $cleaned)
+        ) {
+            return null;
+        }
+        $normalized = str_replace(['.', ','], ['', '.'], $cleaned);
+
+        return (float) $normalized;
+    }
+
+    if (preg_match('/^\d{1,3}(?:\.\d{3})+$/', $cleaned)) {
+        return (float) str_replace('.', '', $cleaned);
+    }
+
+    if (preg_match('/^\d+(?:\.\d{1,2})?$/', $cleaned)) {
+        return (float) $cleaned;
+    }
+
+    return null;
+}
+
 /** Ambil nilai string dari POST/GET tanpa memicu warning bila bertipe array. */
 function post_str(string $key): string
 {

@@ -292,3 +292,46 @@ body.app-body {
     .toast { bottom: 16px; font-size: 12px; text-align: center; }
 }
 @media (max-width: 380px) { .store__name { max-width: 68px; } }
+
+/* Pop-up konfirmasi sederhana */
+.confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(16, 41, 63, .45);
+}
+.confirm-backdrop.is-open { display: flex; }
+.confirm-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 20px;
+    background: var(--d-surface);
+    border: 1px solid var(--d-line);
+    border-radius: var(--d-radius);
+    box-shadow: 0 12px 28px rgba(16, 41, 63, .18);
+}
+.confirm-title { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--d-ink); }
+.confirm-msg { margin: 0 0 18px; font-size: 13.5px; line-height: 1.5; color: var(--d-muted); }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.confirm-actions .btn-app-secondary,
+.confirm-actions .btn-app-primary,
+.confirm-actions .btn-app-danger { min-width: 78px; height: 38px; min-height: 38px; }
+.btn-app-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--d-radius-sm);
+    background: var(--danger);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-app-danger:hover { background: #961e17; }

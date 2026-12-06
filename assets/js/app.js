@@ -5,7 +5,17 @@
     'use strict';
 
     var parseNum = function (v) {
-        var n = parseFloat(String(v || '').replace(',', '.').replace(/[^\d.-]/g, ''));
+        var s = String(v || '').replace(/^rp\s*/i, '').replace(/\s+/g, '');
+        if (!s) return NaN;
+        if (s.indexOf(',') !== -1) {
+            if (!/^\d+(?:,\d{1,2})?$/.test(s) && !/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(s)) return NaN;
+            s = s.replace(/\./g, '').replace(',', '.');
+        } else if (/^\d{1,3}(?:\.\d{3})+$/.test(s)) {
+            s = s.replace(/\./g, '');
+        } else if (!/^\d+(?:\.\d{1,2})?$/.test(s)) {
+            return NaN;
+        }
+        var n = parseFloat(s);
         return isFinite(n) ? n : NaN;
     };
     var formatRp = function (v) {
@@ -17,7 +27,7 @@
         return String(Math.round(n * 100) / 100);
     };
 
-    // 1. Toggle tampil/sembunyikan password
+    // 1. Toggle tampil/sembunyikan password & validasi konfirmasi reset password
     document.querySelectorAll('.toggle-password').forEach(function (btn) {
         var input = document.getElementById(btn.dataset.target || '');
         if (!input) return;
@@ -32,6 +42,28 @@
             }
         });
     });
+
+    var resetForm = document.querySelector('[data-reset-password-form]');
+    if (resetForm) {
+        var passMain = resetForm.querySelector('#password');
+        var passConf = resetForm.querySelector('[data-match-target]');
+        var syncResetMatch = function () {
+            if (!passMain || !passConf) return;
+            var mismatch = passConf.value !== '' && passMain.value !== passConf.value;
+            passConf.setCustomValidity(mismatch ? 'Konfirmasi password baru harus sama dengan password baru.' : '');
+        };
+        if (passMain && passConf) {
+            passMain.addEventListener('input', syncResetMatch);
+            passConf.addEventListener('input', syncResetMatch);
+        }
+        resetForm.addEventListener('submit', function (e) {
+            syncResetMatch();
+            if (!resetForm.checkValidity()) {
+                e.preventDefault();
+                resetForm.reportValidity();
+            }
+        });
+    }
 
     // 2. Drawer menu mobile & toast notifikasi
     var sidebar = document.querySelector('[data-sidebar]');
@@ -73,10 +105,8 @@
 
     // 3. Modal umum ([data-open-modal], [data-close-modal], Escape)
     var modalMap = {
-        pembelian: document.getElementById('modal-pembelian'),
-        produk: document.getElementById('modal-produk'),
-        titip: document.getElementById('modal-titip'),
-        keuangan: document.getElementById('modal-keuangan')
+        pembelian: document.getElementById('modal-pembelian'), produk: document.getElementById('modal-produk'),
+        titip: document.getElementById('modal-titip'), keuangan: document.getElementById('modal-keuangan')
     };
     document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -216,32 +246,61 @@
 
     // 8. Halaman Laporan: unduhan otomatis & validasi rentang tanggal
     var autoUnduh = document.querySelector('[data-auto-unduh]');
-    if (autoUnduh) {
-        window.setTimeout(function () { window.location.href = autoUnduh.getAttribute('href'); }, 400);
-    }
+    if (autoUnduh) window.setTimeout(function () { window.location.href = autoUnduh.getAttribute('href'); }, 400);
     var lapForm = document.querySelector('[data-laporan-form]');
     if (lapForm) {
         var dDari = lapForm.querySelector('[name="dari"]'), dSampai = lapForm.querySelector('[name="sampai"]');
         if (dDari && dSampai) {
-            var cekRentang = function () {
-                dSampai.setCustomValidity((dDari.value && dSampai.value && dDari.value > dSampai.value) ? 'Tanggal akhir tidak boleh sebelum tanggal awal.' : '');
-            };
+            var cekRentang = function () { dSampai.setCustomValidity((dDari.value && dSampai.value && dDari.value > dSampai.value) ? 'Tanggal akhir tidak boleh sebelum tanggal awal.' : ''); };
             dDari.addEventListener('change', cekRentang);
             dSampai.addEventListener('change', cekRentang);
             cekRentang();
         }
     }
 
-    // 9. Fokus error pertama, konfirmasi hapus, & pesan wajib HTML5 Bahasa Indonesia
+    // 9. Fokus error pertama, custom pop-up konfirmasi (Iya / Tidak), & pesan wajib HTML5
     var firstInvalid = document.querySelector('.bahan-form .is-invalid, .keuangan-form .is-invalid, .titip-form .is-invalid');
     if (firstInvalid && typeof firstInvalid.focus === 'function') firstInvalid.focus();
 
-    document.querySelectorAll('[data-confirm]').forEach(function (form) {
-        form.addEventListener('submit', function (e) {
-            var msg = form.getAttribute('data-confirm');
-            if (msg && !window.confirm(msg)) e.preventDefault();
+    var confirmForms = document.querySelectorAll('[data-confirm]');
+    if (confirmForms.length) {
+        var cBackdrop = document.createElement('div');
+        cBackdrop.className = 'confirm-backdrop';
+        cBackdrop.setAttribute('role', 'dialog');
+        cBackdrop.setAttribute('aria-modal', 'true');
+        cBackdrop.setAttribute('aria-labelledby', 'confirm-dialog-title');
+        cBackdrop.innerHTML =
+            '<div class="confirm-box"><h3 class="confirm-title" id="confirm-dialog-title">Konfirmasi</h3>' +
+            '<p class="confirm-msg" data-confirm-msg></p><div class="confirm-actions">' +
+            '<button type="button" class="btn-app-secondary" data-confirm-no>Tidak</button>' +
+            '<button type="button" class="btn-app-danger" data-confirm-yes>Iya</button></div></div>';
+        document.body.appendChild(cBackdrop);
+
+        var cMsg = cBackdrop.querySelector('[data-confirm-msg]'), cNo = cBackdrop.querySelector('[data-confirm-no]'),
+            cYes = cBackdrop.querySelector('[data-confirm-yes]'), pendingForm = null;
+        var closeConfirm = function () { cBackdrop.classList.remove('is-open'); pendingForm = null; };
+
+        cNo.addEventListener('click', closeConfirm);
+        cBackdrop.addEventListener('click', function (e) { if (e.target === cBackdrop) closeConfirm(); });
+        cYes.addEventListener('click', function () {
+            var f = pendingForm;
+            closeConfirm();
+            if (f) HTMLFormElement.prototype.submit.call(f);
         });
-    });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cBackdrop.classList.contains('is-open')) closeConfirm(); });
+        confirmForms.forEach(function (form) {
+            form.addEventListener('submit', function (e) {
+                var msg = form.getAttribute('data-confirm');
+                if (!msg) return;
+                e.preventDefault();
+                pendingForm = form;
+                cMsg.textContent = msg;
+                cYes.className = /\bhapus\b/i.test(msg) ? 'btn-app-danger' : 'btn-app-primary';
+                cBackdrop.classList.add('is-open');
+                cNo.focus();
+            });
+        });
+    }
 
     document.addEventListener('invalid', function (e) {
         var el = e.target;

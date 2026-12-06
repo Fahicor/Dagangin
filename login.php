@@ -166,7 +166,7 @@ require __DIR__ . '/includes/head.php';
                 </div>
             </div>
 
-            <p class="auth-hint">Lupa Password ? <a href="#">Klik ini</a></p>
+            <p class="auth-hint">Lupa Password ? <a href="reset_password.php">Klik ini</a></p>
 
             <button type="submit" class="btn-primary">Masuk</button>
 

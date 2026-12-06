@@ -1,6 +1,17 @@
 <?php
 declare(strict_types=1);
 
+$q            = trim(get_str('q'));
+$filterStatus = get_str('status');
+if (!in_array($filterStatus, ['dititip', 'diambil'], true)) {
+    $filterStatus = '';
+}
+
+$filterTanggal = trim(get_str('tanggal'));
+if ($filterTanggal !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $filterTanggal)) {
+    $filterTanggal = '';
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !$isEditing && $filterStatus !== '') {
     $form['status'] = $filterStatus;
 }

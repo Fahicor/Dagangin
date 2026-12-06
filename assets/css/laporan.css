@@ -130,11 +130,23 @@
 
 .laporan-hasil__ket { margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: var(--d-ink); }
 .laporan-ringkasan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
-.laporan-ringkasan__item { padding: 10px 12px; background: var(--d-green-soft); border: 1px solid #cfe3cd; border-radius: var(--d-radius-sm);}
+.laporan-ringkasan__item {
+    padding: 10px 12px;
+    background: var(--d-green-soft);
+    border: 1px solid #cfe3cd;
+    border-radius: var(--d-radius-sm);
+}
 .laporan-ringkasan dt { font-size: 11px; font-weight: 600; color: var(--d-muted); }
 .laporan-ringkasan dd { margin: 3px 0 0; font-size: 13px; font-weight: 700; color: var(--d-ink); }
 .laporan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.laporan-chips li { padding: 4px 10px; font-size: 11.5px; color: var(--d-muted); background: #f6f9f7; border: 1px solid var(--d-line); border-radius: 999px; }
+.laporan-chips li {
+    padding: 4px 10px;
+    font-size: 11.5px;
+    color: var(--d-muted);
+    background: #f6f9f7;
+    border: 1px solid var(--d-line);
+    border-radius: 999px;
+}
 .laporan-kosong { margin: 12px 0 0; font-size: 13px; color: var(--d-muted); }
 .laporan-kosong--pad { margin: 0; padding: 22px 18px; }
 .laporan-nama { max-width: 260px; font-weight: 600; color: var(--d-ink); overflow-wrap: anywhere; }

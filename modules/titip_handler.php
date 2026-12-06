@@ -53,105 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $returnUrl = titip_build_url($returnParams);
 
     if ($action === 'delete') {
-        $idHapus = (int) post_str('id_penitipan');
-
-        if ($idHapus <= 0) {
-            flash_set('error', 'Data penitipan yang ingin dihapus tidak ditemukan.');
-            redirect($returnUrl);
-        }
-
-        try {
-            $pdo = db();
-            $pdo->beginTransaction();
-
-            $ownStmt = $pdo->prepare(
-                'SELECT id_penitipan FROM penitipan WHERE id_penitipan = ? AND id_user = ? LIMIT 1'
-            );
-            $ownStmt->execute([$idHapus, $userId]);
-
-            if (!$ownStmt->fetch()) {
-                $pdo->rollBack();
-                flash_set('error', 'Data penitipan tidak ditemukan atau bukan milik akun ini.');
-                redirect($returnUrl);
-            }
-
-            $deleteTx = $pdo->prepare('DELETE FROM transaksi WHERE id_penitipan = ? AND id_user = ?');
-            $deleteTx->execute([$idHapus, $userId]);
-
-            $deleteStmt = $pdo->prepare('DELETE FROM penitipan WHERE id_penitipan = ? AND id_user = ?');
-            $deleteStmt->execute([$idHapus, $userId]);
-
-            $pdo->commit();
-            flash_set('success', 'Catatan titip jualan berhasil dihapus.');
-        } catch (PDOException $e) {
-            if (isset($pdo) && $pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            error_log('Gagal menghapus penitipan #' . $idHapus . ' user #' . $userId . ': ' . $e->getMessage());
-            flash_set('error', 'Catatan titip jualan gagal dihapus. Silakan coba lagi.');
-        }
-
-        redirect($returnUrl);
+        titip_handle_delete($userId, (int) post_str('id_penitipan'), $returnUrl);
     }
 
     if ($action === 'mark_taken') {
-        $idAmbil = (int) post_str('id_penitipan');
-
-        if ($idAmbil <= 0) {
-            flash_set('error', 'Data penitipan tidak ditemukan.');
-            redirect($returnUrl);
-        }
-
-        try {
-            $pdo = db();
-            $pdo->beginTransaction();
-
-            $rowStmt = $pdo->prepare(
-                'SELECT id_penitipan, nama_produk, nama_lokasi, tanggal, jumlah, satuan, harga_total, status
-                 FROM penitipan
-                 WHERE id_penitipan = ? AND id_user = ?
-                 LIMIT 1'
-            );
-            $rowStmt->execute([$idAmbil, $userId]);
-            $row = $rowStmt->fetch();
-
-            if (!$row) {
-                $pdo->rollBack();
-                flash_set('error', 'Data penitipan tidak ditemukan atau bukan milik akun ini.');
-                redirect($returnUrl);
-            }
-
-            $today          = date('Y-m-d');
-            $tanggalDiambil = $today >= (string) $row['tanggal'] ? $today : (string) $row['tanggal'];
-
-            $updateStatus = $pdo->prepare(
-                "UPDATE penitipan
-                 SET status = 'diambil', tanggal_diambil = ?
-                 WHERE id_penitipan = ? AND id_user = ?"
-            );
-            $updateStatus->execute([$tanggalDiambil, $idAmbil, $userId]);
-
-            $keterangan = mb_substr(
-                'Penitipan ' . $row['nama_produk'] . ' - ' . $row['nama_lokasi']
-                . ' (' . titip_format_jumlah((float) $row['jumlah']) . ' ' . $row['satuan'] . ')',
-                0,
-                255
-            );
-            $nominalDb = number_format((float) $row['harga_total'], 2, '.', '');
-
-            titip_sync_transaksi($pdo, $userId, $idAmbil, 'diambil', $tanggalDiambil, $keterangan, $nominalDb);
-
-            $pdo->commit();
-            flash_set('success', 'Status titipan diubah menjadi Diambil dan otomatis masuk ke kas.');
-        } catch (PDOException $e) {
-            if (isset($pdo) && $pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            error_log('Gagal menandai diambil penitipan #' . $idAmbil . ' user #' . $userId . ': ' . $e->getMessage());
-            flash_set('error', 'Status titipan gagal diperbarui. Silakan coba lagi.');
-        }
-
-        redirect($returnUrl);
+        titip_handle_mark_taken($userId, (int) post_str('id_penitipan'), $returnUrl);
     }
 
     $form['id_penitipan']    = (int) post_str('id_penitipan');
@@ -162,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $form['tanggal']         = trim(post_str('tanggal'));
     $form['jumlah']          = str_replace(',', '.', trim(post_str('jumlah')));
     $form['satuan']          = trim(post_str('satuan'));
-    $form['harga_satuan']    = str_replace(',', '.', trim(post_str('harga_satuan')));
+    $form['harga_satuan']    = trim(post_str('harga_satuan'));
     $form['status']          = post_str('status');
     $form['tanggal_diambil'] = trim(post_str('tanggal_diambil'));
 
@@ -242,14 +148,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['satuan'] = 'Satuan hanya boleh berisi huruf, angka, spasi, titik, garis miring, dan tanda hubung.';
     }
 
-    $hargaSatuan = 0.0;
-    if (!preg_match('/^\d{1,12}(?:\.\d{1,2})?$/', $form['harga_satuan'])) {
-        $errors['harga_satuan'] = 'Harga satuan harus berupa angka positif, maksimal 2 angka desimal.';
+    $hargaSatuan = parse_harga_input($form['harga_satuan']);
+    if ($hargaSatuan === null) {
+        $errors['harga_satuan'] = 'Harga satuan harus berupa angka positif (contoh: 15000 atau 15.000).';
+    } elseif ($hargaSatuan <= 0) {
+        $errors['harga_satuan'] = 'Harga satuan harus lebih dari 0.';
+    } elseif ($hargaSatuan > 9999999999999.99) {
+        $errors['harga_satuan'] = 'Harga satuan terlalu besar.';
     } else {
-        $hargaSatuan = (float) $form['harga_satuan'];
-        if ($hargaSatuan <= 0) {
-            $errors['harga_satuan'] = 'Harga satuan harus lebih dari 0.';
-        }
+        $form['harga_satuan'] = titip_format_input_number(number_format($hargaSatuan, 2, '.', ''));
     }
 
     if (!in_array($form['status'], ['dititip', 'diambil'], true)) {
@@ -414,60 +321,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 } else {
     $editId = (int) get_str('edit');
-
     if ($editId > 0) {
-        try {
-            $editStmt = db()->prepare(
-                'SELECT id_penitipan, id_produk, nama_lokasi, tautan_maps, tanggal, jumlah, satuan, status, harga_satuan, tanggal_diambil
-                 FROM penitipan
-                 WHERE id_penitipan = ? AND id_user = ?
-                 LIMIT 1'
-            );
-            $editStmt->execute([$editId, $userId]);
-            $editRow = $editStmt->fetch();
-
-            if (!$editRow) {
-                flash_set('error', 'Data titip jualan yang ingin diubah tidak ditemukan.');
-                redirect('titip.php');
-            }
-
-            $form = [
-                'id_penitipan'    => (int) $editRow['id_penitipan'],
-                'id_produk'       => (string) $editRow['id_produk'],
-                'produk_baru'     => '',
-                'nama_lokasi'     => (string) $editRow['nama_lokasi'],
-                'tautan_maps'     => (string) ($editRow['tautan_maps'] ?? ''),
-                'tanggal'         => (string) $editRow['tanggal'],
-                'jumlah'          => titip_format_input_number((string) $editRow['jumlah']),
-                'satuan'          => (string) $editRow['satuan'],
-                'harga_satuan'    => titip_format_input_number((string) $editRow['harga_satuan']),
-                'status'          => (string) $editRow['status'],
-                'tanggal_diambil' => (string) ($editRow['tanggal_diambil'] ?: date('Y-m-d')),
-            ];
-        } catch (PDOException $e) {
-            error_log('Gagal memuat penitipan #' . $editId . ' user #' . $userId . ': ' . $e->getMessage());
-            flash_set('error', 'Data titip jualan tidak dapat dimuat saat ini. Silakan coba lagi.');
-            redirect('titip.php');
-        }
+        $form = titip_load_edit($userId, $editId);
     }
 }
 
 $isEditing      = $form['id_penitipan'] > 0;
 $openTitipModal = $isEditing || ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($errors));
-
-/* -------------------------------------------------------------------------
- * Filter, statistik, dan daftar penitipan
- * ---------------------------------------------------------------------- */
-
-$q            = trim(get_str('q'));
-$filterStatus = get_str('status');
-if (!in_array($filterStatus, ['dititip', 'diambil'], true)) {
-    $filterStatus = '';
-}
-
-$filterTanggal = trim(get_str('tanggal'));
-if ($filterTanggal !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $filterTanggal)) {
-    $filterTanggal = '';
-}
 
 require __DIR__ . '/titip_query.php';
